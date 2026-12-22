@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison — Meu closet virtual</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script defer src="assets/js/storage.js"></script>
+    <script defer src="assets/js/closet.js"></script>
+    <script defer src="assets/js/editor.js"></script>
+    <script defer src="assets/js/app.js"></script>
+</head>
+
+<body>
+    <header class="head">
+        <div>
+            <div class="brand">MAISON</div>
+            <div class="eyebrow">PERSONAL WARDROBE</div>
+        </div>
+        <nav aria-label="Navegação"><button id="navCloset" class="active">Meu closet</button><button id="navLooks">Meus
+                looks <span id="lookCount">0</span></button></nav><button class="primary" id="uploadToggle">＋ Nova
+            peça</button>
+    </header>
+    <main>
+        <section id="closetView">
+            <div class="intro">
+                <div>
+                    <div class="eyebrow">SEU ESTILO, SUAS ESCOLHAS</div>
+                    <h1>Meu guarda-roupa</h1>
+                    <p>Encontre novas combinações com o que você já tem.</p>
+                </div><span id="pieceCount" class="muted"></span>
+            </div>
+            <div class="workspace">
+                <section class="closet-area" aria-label="Biblioteca de roupas">
+                    <div class="closet-tools">
+                        <div id="categoryTabs" class="tabs"></div><input id="search" type="search"
+                            placeholder="Buscar uma peça…" aria-label="Buscar peça">
+                    </div>
+                    <div class="closet">
+                        <div class="top-shelf">
+                            <div class="hatbox">MAISON</div>
+                            <div class="folds"><i></i><i></i><i></i></div><img src="assets/img/bag.svg" alt=""
+                                class="decor-bag">
+                        </div>
+                        <div class="hanging" id="hanging"></div>
+                        <div class="shelf" id="shelf"></div>
+                        <div class="drawer"><span></span></div>
+                        <div class="drawer"><span></span></div>
+                    </div>
+                    <div class="caption"><span>MAISON COLLECTION</span><span>Clique ou arraste uma peça</span></div>
+                </section>
+                <section class="studio" aria-label="Editor de looks">
+                    <div class="studio-head">
+                        <div>
+                            <h2>Atelier de looks</h2>
+                            <p>Crie sua próxima combinação.</p>
+                        </div><button class="secondary" id="clearBoard">Limpar</button>
+                    </div>
+                    <div class="board" id="board" aria-label="Área de montagem">
+                        <div id="canvasItems"></div>
+                        <div class="board-hint">ARRASTE E POSICIONE LIVREMENTE</div>
+                    </div>
+                    <div class="toolbar" aria-label="Ajustes da peça"><button id="minus" title="Diminuir"
+                            aria-label="Diminuir">−</button><input type="range" min="10" max="80" value="38" id="scale"
+                            aria-label="Tamanho da peça"><button id="plus" title="Aumentar"
+                            aria-label="Aumentar">＋</button><button id="back" title="Enviar para trás"
+                            aria-label="Enviar para trás">↓</button><button id="front" title="Trazer para frente"
+                            aria-label="Trazer para frente">↑</button><button id="remove" title="Remover peça do look"
+                            aria-label="Remover peça do look">×</button></div>
+                    <div class="look-form"><label for="lookName">Nome do look</label><input id="lookName"
+                            value="Casual chic" placeholder="Nome do look"><label for="occasion">Ocasião</label><select
+                            id="occasion">
+                            <option>Casual</option>
+                            <option>Trabalho</option>
+                            <option>Festa</option>
+                            <option>Inverno</option>
+                            <option>Jantar</option>
+                            <option>Viagem</option>
+                        </select>
+                        <div class="actions"><button class="primary" id="saveLook">♡ Salvar look</button><button
+                                class="secondary" id="newLook">Novo look</button></div>
+                        <p id="status" role="status" class="notice"></p>
+                        <div id="savedShort" class="saved-short"></div>
+                    </div>
+                </section>
+            </div>
+        </section>
+        <section id="looksView" hidden>
+            <div class="intro">
+                <div>
+                    <h1>Meus looks</h1>
+                    <p>Suas combinações favoritas, prontas para usar.</p>
+                </div><button class="primary" id="goCloset">＋ Criar look</button>
+            </div>
+            <div id="gallery" class="gallery"></div>
+        </section>
+    </main>
+    <footer><span>MAISON · Seu closet, reinventado.</span><span id="storageInfo">Protótipo local</span></footer>
+    <dialog id="uploadDialog">
+        <form id="uploadForm">
+            <div class="dialog-head">
+                <div>
+                    <h2>Adicionar ao closet</h2>
+                    <p>PNG ou WebP, de preferência com fundo transparente.</p>
+                </div><button type="button" class="secondary" id="closeUpload" aria-label="Fechar">×</button>
+            </div><label for="uploadCategory">Categoria</label><select id="uploadCategory"></select><label
+                for="fileInput">Imagens das peças</label><input type="file" id="fileInput"
+                accept="image/png,image/webp,.png,.webp" multiple required>
+            <p class="muted">Você pode selecionar vários arquivos da mesma categoria.</p><button type="submit"
+                class="primary" id="uploadSubmit">Adicionar peças</button>
+            <p id="uploadStatus" class="notice" role="status"></p>
+        </form>
+    </dialog>
+</body>
+
+</html>
